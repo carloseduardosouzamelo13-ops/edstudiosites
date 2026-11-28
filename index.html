@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b18" />
+  <meta name="description" content="ED Studio Sites — criação de sites profissionais, modernos e feitos para destacar sua marca." />
+  <title>ED Studio Sites — Sites que destacam sua marca</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090b18;
+      --surface: #111427;
+      --text: #f5f6ff;
+      --muted: #a4a8c0;
+      --blue: #4387ff;
+      --purple: #a15cff;
+      --border: rgba(255, 255, 255, 0.1);
+      --gradient: linear-gradient(110deg, #4387ff 0%, #a15cff 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9, 11, 24, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient);
+      font-size: 15px;
+      box-shadow: 0 7px 25px rgba(114, 91, 255, 0.3);
+    }
+
+    .brand span:last-child {
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 8px 26px rgba(90, 91, 255, 0.25);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(90, 91, 255, 0.38);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .button-outline:hover {
+      border-color: rgba(161, 92, 255, 0.7);
+      box-shadow: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 112px 0 100px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+    }
+
+    .hero::before {
+      top: -180px;
+      right: -100px;
+      background: var(--blue);
+    }
+
+    .hero::after {
+      bottom: -240px;
+      left: 20%;
+      background: var(--purple);
+      opacity: 0.15;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid rgba(161, 92, 255, 0.28);
+      border-radius: 100px;
+      background: rgba(161, 92, 255, 0.08);
+      color: #c9a8ff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8dffcf;
+      box-shadow: 0 0 12px #8dffcf;
+    }
+
+    h1, h2, h3 {
+      font-family: "Manrope", sans-serif;
+      line-height: 1.15;
+      letter-spacing: -1.6px;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 25px 0 21px;
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .hero-note {
+      margin-top: 19px;
+      color: #858aa5;
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      margin: 12px 0;
+      font-size: clamp(31px, 5vw, 46px);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .section-label {
+      color: #a88aff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .services-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    }
+
+    .service-card {
+      padding: 25px;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(137, 109, 255, 0.45);
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 19px;
+      border-radius: 13px;
+      background: rgba(94, 114, 255, 0.13);
+      color: #9c9bff;
+      font-size: 21px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-preview {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      padding: 25px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #182953, #473075);
+    }
+
+    .project-card:nth-child(2) .project-preview {
+      background: linear-gradient(135deg, #173b43, #214b6c);
+    }
+
+    .browser {
+      width: min(100%, 390px);
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 11px;
+      background: rgba(8, 10, 22, 0.84);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.32);
+      transform: rotate(-2deg);
+    }
+
+    .project-card:nth-child(2) .browser {
+      transform: rotate(2deg);
+    }
+
+    .browser-bar {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .browser-bar i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #81869f;
+    }
+
+    .browser-content {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #202f5c, #3c2860);
+    }
+
+    .project-card:nth-child(2) .browser-content {
+      background: linear-gradient(135deg, #20434a, #1d3454);
+    }
+
+    .browser-content span {
+      width: 55px;
+      height: 5px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: #88a6ff;
+    }
+
+    .browser-content strong {
+      max-width: 220px;
+      font-family: "Manrope", sans-serif;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .browser-content small {
+      margin-top: 9px;
+      color: #c5c9db;
+    }
+
+    .project-info {
+      padding: 21px 23px 23px;
+    }
+
+    .project-info h3 {
+      margin-bottom: 6px;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .portfolio-preview {
+      display: block;
+      padding: 0;
+      height: 240px;
+      background: #0d1020;
+    }
+
+    .portfolio-preview iframe {
+      width: 200%;
+      height: 200%;
+      border: 0;
+      transform: scale(0.5);
+      transform-origin: 0 0;
+      pointer-events: none;
+      background: #fff;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #8fb3ff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover,
+    .project-link:focus-visible {
+      color: #c1a8ff;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 9px;
+      border-radius: 100px;
+      background: rgba(135, 112, 255, 0.12);
+      color: #c1a8ff;
+      font-size: 12px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 22px;
+      border-left: 1px solid rgba(161, 92, 255, 0.55);
+    }
+
+    .step-number {
+      margin-bottom: 14px;
+      color: #a88aff;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin-bottom: 9px;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 42px;
+      border: 1px solid rgba(151, 110, 255, 0.28);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(87, 109, 255, 0.22), transparent 35%),
+        linear-gradient(120deg, rgba(72, 81, 185, 0.14), rgba(161, 92, 255, 0.12));
+    }
+
+    .contact-box h2 {
+      margin-bottom: 12px;
+      font-size: clamp(28px, 4vw, 40px);
+    }
+
+    .contact-box p {
+      max-width: 540px;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 27px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      color: #858aa5;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer strong {
+      color: #c0c3d6;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        background: #0c0e1d;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 0;
+      }
+
+      .nav-links .button {
+        margin-top: 8px;
+      }
+
+      .hero {
+        padding: 82px 0 72px;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 67px 0;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .project-preview {
+        min-height: 210px;
+      }
+
+      .portfolio-preview {
+        height: 210px;
+      }
+
+      .contact-box {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 29px 24px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="ED Studio Sites — início">
+        <span class="brand-mark">ED</span>
+        <span>ED Studio Sites</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#processo">Como funciona</a>
+        <a class="button" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Seu próximo site começa aqui</div>
+          <h1>Sites profissionais para <span class="gradient-text">marcas que querem crescer.</span></h1>
+          <p class="hero-copy">
+            A ED Studio Sites transforma suas ideias em experiências digitais modernas,
+            bonitas e feitas para conquistar clientes.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#contato">Solicitar orçamento <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#portfolio">Conhecer projetos</a>
+          </div>
+          <p class="hero-note">Design estratégico · Experiência responsiva · Atendimento próximo</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">O que fazemos</span>
+          <h2>Presença digital com <span class="gradient-text">intenção e estilo.</span></h2>
+          <p>Criamos soluções sob medida para apresentar sua marca com clareza e profissionalismo.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">✦</div>
+            <h3>Sites institucionais</h3>
+            <p>Apresente sua empresa, seus diferenciais e serviços em um site confiável e profissional.</p>
+          </article>
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">◈</div>
+            <h3>Landing pages</h3>
+            <p>Páginas focadas em divulgar uma oferta, captar contatos e transformar visitas em oportunidades.</p>
+          </article>
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">⌘</div>
+            <h3>Design responsivo</h3>
+            <p>Uma experiência caprichada e fácil de usar no celular, tablet ou computador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Portfólio</span>
+          <h2>Ideias que ganham <span class="gradient-text">vida na web.</span></h2>
+          <p>Alguns exemplos de conceitos visuais que podem ser adaptados à identidade do seu negócio.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-preview" aria-label="Prévia de um site para consultoria">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-content">
+                  <span></span>
+                  <strong>Estratégia para ir mais longe.</strong>
+                  <small>Consultoria • Planejamento • Crescimento</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Projeto Atlas</h3>
+              <p>Conceito de site institucional para consultoria empresarial.</p>
+              <span class="project-tag">Site institucional</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-preview" aria-label="Prévia de uma landing page para marca de bem-estar">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-content">
+                  <span></span>
+                  <strong>Seu momento de equilíbrio.</strong>
+                  <small>Bem-estar pensado para você</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Projeto Aura</h3>
+              <p>Conceito de landing page para uma marca de bem-estar.</p>
+              <span class="project-tag">Landing page</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-preview portfolio-preview">
+              <iframe
+                src="./site-esquadrias.html"
+                title="Prévia do site de esquadrias"
+                loading="lazy"
+                tabindex="-1"
+              ></iframe>
+            </div>
+            <div class="project-info">
+              <h3>Site para esquadrias e reformas</h3>
+              <p>Exemplo de site profissional para serviços de esquadrias, gesso e drywall.</p>
+              <span class="project-tag">Site institucional</span>
+              <br>
+              <a class="project-link" href="./site-esquadrias.html" target="_blank" rel="noopener noreferrer">
+                Abrir site completo ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="processo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Nosso processo</span>
+          <h2>Simples, transparente e <span class="gradient-text">feito junto com você.</span></h2>
+        </div>
+
+        <div class="process">
+          <article class="step">
+            <div class="step-number">01 — CONVERSA</div>
+            <h3>Entendemos sua ideia</h3>
+            <p>Conhecemos seu negócio, seus objetivos e o que você precisa comunicar.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">02 — CRIAÇÃO</div>
+            <h3>Desenhamos a solução</h3>
+            <p>Desenvolvemos uma proposta visual alinhada à sua marca e ao seu público.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">03 — PUBLICAÇÃO</div>
+            <h3>Seu site vai ao ar</h3>
+            <p>Depois dos ajustes e da sua aprovação, preparamos tudo para lançar seu projeto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="section-label">Vamos criar?</span>
+            <h2>Seu próximo projeto merece <span class="gradient-text">um grande começo.</span></h2>
+            <p>Conte um pouco sobre sua ideia. Vamos conversar sobre como transformar sua presença digital.</p>
+          </div>
+          <!-- Troque o endereço abaixo pelo seu e-mail ou link do WhatsApp -->
+          <a class="button" href="mailto:contato@edstudiosites.com">Falar sobre meu projeto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <strong>ED Studio Sites</strong>. Todos os direitos reservados.</span>
+      <span>Feito para destacar sua marca na internet.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menu");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html><div class="contact-box">
+  <div>
+    <span class="section-label">Vamos criar?</span>
+    <h2>Seu próximo projeto merece <span class="gradient-text">um grande começo.</span></h2>
+    <p>Conte um pouco sobre sua ideia. Vamos conversar sobre como transformar sua presença digital.</p>
+  </div>
+
+  <div class="hero-actions">
+    <a
+      class="button"
+      href="https://wa.me/5515991880503?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Chamar no WhatsApp <span aria-hidden="true">↗</span>
+    </a>
+
+    <a class="button button-outline" href="mailto:carloseduardosouzamelo13@gmail.com">
+      Enviar e-mail <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>

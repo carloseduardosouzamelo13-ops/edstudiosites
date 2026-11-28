@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prisma Esquadrias & Reformas — esquadrias de alumínio, gesso e drywall com acabamento profissional." />
+  <title>Prisma Esquadrias & Reformas — Exemplo de site</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #14181f;
+      --steel: #2c3440;
+      --muted: #5f6875;
+      --line: #e3e6ea;
+      --paper: #f6f5f2;
+      --accent: #e8792b;
+      --accent-dark: #c4601b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: "Archivo", sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 24px; border-radius: 4px;
+      background: var(--accent); color: #fff; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    /* Header */
+    .top { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 10; }
+    .top .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; }
+    .logo-mark { width: 34px; height: 34px; border: 3px solid var(--accent); position: relative; }
+    .logo-mark::after { content: ""; position: absolute; inset: 5px 50% 5px 5px; background: var(--accent); }
+    .menu { display: flex; gap: 28px; align-items: center; font-size: 15px; color: #cfd4db; }
+    .menu a:hover { color: #fff; }
+    .menu .btn { color: #fff; padding: 10px 18px; }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(20,24,31,0.96) 0%, rgba(20,24,31,0.8) 55%, rgba(20,24,31,0.4) 100%),
+        repeating-linear-gradient(90deg, #3a4452 0 2px, transparent 2px 120px),
+        repeating-linear-gradient(0deg, #3a4452 0 2px, transparent 2px 160px),
+        linear-gradient(135deg, #2c3440, #1b2028);
+      color: #fff; padding: 110px 0 120px;
+    }
+    .eyebrow { display: inline-block; color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(38px, 6vw, 64px); max-width: 720px; }
+    .hero p { margin: 22px 0 34px; max-width: 540px; color: #c6ccd4; font-size: 18px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .stats { display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; }
+    .stats strong { display: block; font-family: "Archivo", sans-serif; font-size: 34px; color: #fff; }
+    .stats span { color: #9aa3ae; font-size: 14px; }
+
+    /* Sections */
+    section { padding: 96px 0; }
+    .head { max-width: 620px; margin-bottom: 52px; }
+    .head h2 { font-size: clamp(30px, 4vw, 42px); }
+    .head p { margin-top: 14px; color: var(--muted); }
+
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service { border: 1px solid var(--line); padding: 34px 28px; border-top: 4px solid var(--accent); transition: transform 0.2s, box-shadow 0.2s; }
+    .service:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(20,24,31,0.08); }
+    .service-icon { width: 52px; height: 52px; display: grid; place-items: center; background: var(--paper); margin-bottom: 22px; }
+    .service h3 { font-size: 22px; margin-bottom: 10px; }
+    .service p { color: var(--muted); font-size: 15px; }
+    .service ul { list-style: none; margin-top: 18px; font-size: 14px; color: var(--steel); }
+    .service li { padding: 6px 0; border-top: 1px solid var(--line); }
+    .service li::before { content: "— "; color: var(--accent); }
+
+    .why { background: var(--paper); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .why-visual { aspect-ratio: 4 / 5; background: var(--steel); position: relative; }
+    .why-visual::before {
+      content: ""; position: absolute; inset: 32px;
+      background: linear-gradient(135deg, #a9c3d6 0%, #e4edf3 60%, #c7d8e4 100%);
+      border: 6px solid #1c222b;
+    }
+    .why-visual::after {
+      content: ""; position: absolute; top: 32px; bottom: 32px; left: 50%; width: 6px; transform: translateX(-50%); background: #1c222b;
+    }
+    .why-badge { position: absolute; z-index: 1; bottom: -22px; right: -22px; background: var(--accent); color: #fff; padding: 22px 26px; font-family: "Archivo", sans-serif; }
+    .why-badge strong { display: block; font-size: 32px; }
+    .list { display: grid; gap: 22px; margin-top: 30px; }
+    .item { display: flex; gap: 16px; }
+    .item-num { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; }
+    .item h3 { font-size: 18px; margin-bottom: 4px; }
+    .item p { color: var(--muted); font-size: 15px; }
+
+    .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 16px; }
+    .tile { position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px; color: #fff; font-weight: 600; }
+    .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6)); }
+    .tile span { position: relative; }
+    .tile:nth-child(1) { grid-row: span 2; background: linear-gradient(160deg, #5b6b7d, #2c3440); }
+    .tile:nth-child(2) { background: linear-gradient(160deg, #d8d3ca, #9c958a); }
+    .tile:nth-child(3) { background: linear-gradient(160deg, #a7b9c6, #5d7385); }
+    .tile:nth-child(4) { grid-column: span 2; background: linear-gradient(160deg, #e2a779, #b0612b); }
+
+    .testimonial { background: var(--ink); color: #fff; text-align: center; }
+    .testimonial blockquote { font-family: "Archivo", sans-serif; font-size: clamp(22px, 3vw, 30px); max-width: 780px; margin: 0 auto; line-height: 1.35; }
+    .testimonial cite { display: block; margin-top: 22px; color: #9aa3ae; font-style: normal; }
+
+    .cta { background: var(--accent); color: #fff; padding: 72px 0; }
+    .cta .container { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .cta h2 { font-size: clamp(28px, 4vw, 38px); max-width: 560px; }
+    .cta .btn { background: var(--ink); }
+    .cta .btn:hover { background: #000; }
+
+    footer { background: #0e1116; color: #8b939e; padding: 34px 0; font-size: 14px; }
+    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .menu a:not(.btn) { display: none; }
+      .services, .why-grid { grid-template-columns: 1fr; }
+      .why-visual { max-width: 420px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 180px); }
+      .tile:nth-child(1) { grid-row: span 1; grid-column: span 2; }
+      section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <a class="logo" href="#inicio"><span class="logo-mark" aria-hidden="true"></span> Prisma</a>
+      <nav class="menu" aria-label="Navegação">
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#obras">Obras</a>
+        <a class="btn" href="#orcamento">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <span class="eyebrow">Esquadrias • Gesso • Drywall</span>
+        <h1>Acabamento preciso para cada ambiente da sua obra.</h1>
+        <p>Instalamos esquadrias de alumínio, forros de gesso e paredes em drywall com prazo cumprido e obra limpa.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#orcamento">Solicitar orçamento →</a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="stats">
+          <div><strong>+12</strong><span>anos de experiência</span></div>
+          <div><strong>+850</strong><span>obras entregues</span></div>
+          <div><strong>5 anos</strong><span>de garantia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Serviços</span>
+          <h2>Soluções completas, do projeto à instalação.</h2>
+          <p>Equipe própria e materiais de primeira linha para residências, comércios e empresas.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8792b" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Esquadrias de alumínio</h3>
+            <p>Janelas, portas e fachadas sob medida, com vedação e isolamento acústico.</p>
+            <ul><li>Janelas de correr e maxim-ar</li><li>Portas pivotantes</li><li>Box e guarda-corpo em vidro</li></ul>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8792b" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            </div>
+            <h3>Gesso e forros</h3>
+            <p>Forros rebaixados, sancas e molduras que valorizam a iluminação do ambiente.</p>
+            <ul><li>Forro de gesso liso</li><li>Sancas e cortineiros</li><li>Molduras decorativas</li></ul>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8792b" stroke-width="2"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/></svg>
+            </div>
+            <h3>Drywall</h3>
+            <p>Divisórias e paredes rápidas, limpas e com ótimo desempenho térmico.</p>
+            <ul><li>Paredes e divisórias</li><li>Nichos e painéis de TV</li><li>Isolamento acústico</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="diferenciais">
+      <div class="container why-grid">
+        <div class="why-visual" aria-hidden="true">
+          <div class="why-badge"><strong>98%</strong>clientes satisfeitos</div>
+        </div>
+        <div>
+          <span class="eyebrow">Diferenciais</span>
+          <h2 style="font-size: clamp(30px, 4vw, 42px);">Por que escolher a Prisma?</h2>
+          <div class="list">
+            <div class="item"><div class="item-num">01</div><div><h3>Medição sem custo</h3><p>Visita técnica e orçamento detalhado sem compromisso.</p></div></div>
+            <div class="item"><div class="item-num">02</div><div><h3>Prazo garantido</h3><p>Cronograma claro e cumprido do início ao fim.</p></div></div>
+            <div class="item"><div class="item-num">03</div><div><h3>Obra limpa</h3><p>Proteção dos ambientes e limpeza completa após o serviço.</p></div></div>
+            <div class="item"><div class="item-num">04</div><div><h3>Garantia por escrito</h3><p>Até 5 anos de garantia em materiais e instalação.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="obras">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Obras recentes</span>
+          <h2>Projetos que falam por nós.</h2>
+        </div>
+        <div class="gallery">
+          <div class="tile"><span>Fachada em alumínio e vidro</span></div>
+          <div class="tile"><span>Forro com sanca</span></div>
+          <div class="tile"><span>Janelas acústicas</span></div>
+          <div class="tile"><span>Divisórias em drywall para escritório</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial">
+      <div class="container">
+        <blockquote>“Trocaram todas as janelas do apartamento em dois dias, sem sujeira e com acabamento impecável.”</blockquote>
+        <cite>Mariana S. — cliente residencial</cite>
+      </div>
+    </section>
+
+    <section class="cta" id="orcamento">
+      <div class="container">
+        <h2>Pronto para transformar seu espaço? Peça seu orçamento.</h2>
+        <a class="btn" href="#inicio">Falar no WhatsApp →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© Prisma Esquadrias & Reformas — exemplo de site.</span>
+      <span>Seg a Sáb • 8h às 18h</span>
+    </div>
+  </footer>
+</body>
+</html>
